@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 const listing = 'https://share.google/XeydkMaYapelnuBNx'
+const addressLines = ['Narela Rd, opposite Industrial Area Bawana,', 'Asthal Colony, Bawana,', 'Delhi, 110039']
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Delhi39, ${addressLines.join(' ')}`)}`
+const phone = '+91 88607 63644'
+const phoneHref = `tel:${phone.replace(/\s/g, '')}`
+const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`
 const assets = `${import.meta.env.BASE_URL}delhi39/`
 const navigation = [
   { title: 'Home', href: '#home' },
@@ -13,10 +18,10 @@ const dishes = [
   { number: '02', name: 'Tandoori Chicken', photo: 'tandoori', description: 'Yogurt-marinated chicken with charred edges, a smoky finish and a squeeze of lemon.' },
   { number: '03', name: 'Paneer Tikka Masala', photo: 'paneer', description: 'Golden cubes of paneer in a rich masala, best scooped up with warm naan.' },
 ]
-const visitDetails = [
-  { icon: 'pin', title: 'Address & directions', description: 'Find Delhi39 on Google and plan your route.', action: 'Get directions' },
-  { icon: 'clock', title: 'Opening hours', description: 'Check the latest hours before heading over.', action: 'Check hours' },
-  { icon: 'phone', title: 'Contact', description: 'Find the restaurant’s phone number on Google.', action: 'Get contact details' },
+const visitFacts = [
+  { label: 'Open daily', value: 'Closes 11 PM' },
+  { label: 'Price per person', value: '₹200 – ₹400' },
+  { label: 'Getting there', value: '20 min by car' },
 ] as const
 const pairings = [
   { title: 'Start with something smoky', text: 'Put tandoori chicken in the middle, with lemon for squeezing over the charred edges.' },
@@ -29,9 +34,9 @@ const gallery = [
   { file: 'spices.webp', alt: 'Dried chillies, turmeric and whole spices on a tray', title: 'Whole spices' },
 ]
 const questions = [
-  { title: 'Where can I find the current menu?', answer: 'Check the Delhi39 Google listing for menu updates. The dishes pictured here are examples of Delhi-style cooking, not a confirmed menu.', link: 'See Delhi39 on Google' },
-  { title: 'Can I ask about allergens or dietary needs?', answer: 'Contact Delhi39 directly to confirm ingredients and ask about cross-contact before you order.', link: 'Find contact details' },
-  { title: 'How can I ask about a table for a group?', answer: 'Contact the restaurant before visiting to ask about availability and seating for your party.', link: 'Find contact details' },
+  { title: 'Where can I find the current menu?', answer: 'Check the Delhi39 Google listing for menu updates. The dishes pictured here are examples of Delhi-style cooking, not a confirmed menu.', link: 'See Delhi39 on Google', href: listing },
+  { title: 'Can I ask about allergens or dietary needs?', answer: 'Contact Delhi39 directly to confirm ingredients and ask about cross-contact before you order.', link: 'Find contact details', href: '#contact' },
+  { title: 'How can I ask about a table for a group?', answer: 'Contact the restaurant before visiting to ask about availability and seating for your party.', link: 'Find contact details', href: '#contact' },
 ]
 
 function Icon({ name, className = '' }: { name: 'pin' | 'clock' | 'phone' | 'arrow' | 'external' | 'down' | 'menu' | 'close'; className?: string }) {
@@ -68,6 +73,17 @@ const kicker = 'text-sm font-semibold uppercase tracking-[.23em]'
 const solidButton = 'inline-flex min-h-12 items-center justify-center gap-3 bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-[#efb963]'
 const outlineButton = 'inline-flex min-h-12 items-center justify-center gap-2 border border-gold/70 px-5 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-ink'
 const wrapper = 'mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-[4.5rem]'
+const detailLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline'
+
+function VisitCard({ id, icon, title, children }: { id?: string; icon: 'pin' | 'clock' | 'phone'; title: string; children: ReactNode }) {
+  return (
+    <article id={id} className="border border-[#d9c9b7] bg-[#fcf6ed] p-6">
+      <Icon name={icon} className="mb-4 size-6 text-rust" />
+      <h3 className="font-display text-3xl leading-tight font-semibold">{title}</h3>
+      {children}
+    </article>
+  )
+}
 
 function Brand() {
   return (
@@ -202,15 +218,30 @@ export default function App() {
             <p className={`${kicker} mb-2 text-rust`}>Plan your visit</p>
             <h2 id="visit-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">Find Delhi39</h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {visitDetails.map((item) => (
-              <article key={item.title} className="border border-[#d9c9b7] bg-[#fcf6ed] p-6">
-                <Icon name={item.icon} className="mb-4 size-6 text-rust" />
-                <h3 className="font-display text-3xl leading-tight font-semibold">{item.title}</h3>
-                <p className="mt-2 text-base text-muted">{item.description}</p>
-                <a href={listing} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline">{item.action}<Icon name="external" className="size-4" /></a>
-              </article>
-            ))}
+          <div className="grid gap-5 lg:grid-cols-3">
+            <VisitCard icon="pin" title="Address">
+              <address className="mt-3 text-base leading-relaxed text-muted not-italic">
+                {addressLines.map((line) => <span key={line} className="block">{line}</span>)}
+              </address>
+              <a href={directions} className={`${detailLink} mt-2`}>Get directions <Icon name="arrow" className="size-4" /></a>
+            </VisitCard>
+            <VisitCard icon="clock" title="Hours">
+              <dl className="mt-2 divide-y divide-[#d9c9b7] text-sm">
+                {visitFacts.map(({ label, value }) => (
+                  <div key={label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2">
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Timings can change on holidays — please call ahead.</p>
+            </VisitCard>
+            <VisitCard id="contact" icon="phone" title="Get in touch">
+              <div className="mt-2 flex flex-col items-start">
+                <a href={phoneHref} className={detailLink}>{phone}</a>
+                <a href={whatsapp} className={`${detailLink} mt-1 border border-rust px-5 hover:bg-rust hover:text-cream`}>WhatsApp <Icon name="external" className="size-4" /></a>
+              </div>
+            </VisitCard>
           </div>
         </section>
 
@@ -229,7 +260,7 @@ export default function App() {
                   </summary>
                   <div className="pb-3">
                     <p className="text-base leading-relaxed text-muted">{item.answer}</p>
-                    <a href={listing} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline">{item.link}<Icon name="external" className="size-4" /></a>
+                    <a href={item.href} className={detailLink}>{item.link}<Icon name={item.href === listing ? 'external' : 'arrow'} className="size-4" /></a>
                   </div>
                 </details>
               ))}
