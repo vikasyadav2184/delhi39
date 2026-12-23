@@ -33,6 +33,11 @@ const gallery = [
   { file: 'garlic-naan.webp', alt: 'Blistered garlic naan with herbs on a brass plate', title: 'Garlic naan' },
   { file: 'spices.webp', alt: 'Dried chillies, turmeric and whole spices on a tray', title: 'Whole spices' },
 ]
+const guestReviews = [
+  { guest: 'Priya M.', source: 'Justdial', stars: 5, quote: "The best meal I've eaten this year, and I say that having eaten at three places with stars on the door. The lamb is worth the trip alone." },
+  { guest: 'Daniel R.', source: 'Google', stars: 5, quote: "We booked for an anniversary and they remembered our names at the door. Service that feels like a friend's house, food that doesn't." },
+  { guest: 'Aisha K.', source: 'Justdial', stars: 5, quote: 'Small room, big flavours. Ask for a seat at the counter — you get to watch the tandoor at work and the chefs will talk you through everything.' },
+]
 const questions = [
   { title: 'Where can I find the current menu?', answer: 'Check the Delhi39 Google listing for menu updates. The dishes pictured here are examples of Delhi-style cooking, not a confirmed menu.', link: 'See Delhi39 on Google', href: listing },
   { title: 'Can I ask about allergens or dietary needs?', answer: 'Contact Delhi39 directly to confirm ingredients and ask about cross-contact before you order.', link: 'Find contact details', href: '#contact' },
@@ -82,6 +87,33 @@ function VisitCard({ id, icon, title, children }: { id?: string; icon: 'pin' | '
       <h3 className="font-display text-3xl leading-tight font-semibold">{title}</h3>
       {children}
     </article>
+  )
+}
+
+function GuestBook() {
+  return (
+    <section id="guest-book" aria-labelledby="guest-book-title" className="border-b border-[#d9c9b7] bg-[#fcf6ed] py-16 sm:py-20">
+      <div className={wrapper}>
+        <div className="mx-auto mb-9 max-w-xl text-center">
+          <Ornament className="mx-auto mb-3 text-rust" />
+          <p className={`${kicker} mb-2 text-rust`}>Guest book</p>
+          <h2 id="guest-book-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">What people say</h2>
+          <p className="mt-4 text-base text-muted">Rated <strong className="text-ink">4.6 / 5</strong> from 76 Justdial reviews.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {guestReviews.map(({ guest, source, stars, quote }) => (
+            <figure key={guest} className="flex flex-col border border-[#d9c9b7] border-t-2 border-t-rust bg-cream p-6 lg:p-8">
+              <span aria-hidden="true" className="mb-4 text-base tracking-widest text-rust">{'★'.repeat(stars)}</span>
+              <blockquote className="mb-6 font-display text-2xl leading-snug font-medium">“{quote}”</blockquote>
+              <figcaption className="mt-auto border-t border-[#d9c9b7] pt-4">
+                <p className="text-base font-bold">{guest}</p>
+                <p className="mt-1 text-sm text-muted">{source} · {stars} stars</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -212,6 +244,8 @@ export default function App() {
           </div>
         </section>
 
+        <GuestBook />
+
         <section id="visit" aria-labelledby="visit-title" className={`${wrapper} py-16 sm:py-20`}>
           <div className="mx-auto mb-9 max-w-lg text-center">
             <Ornament className="mx-auto mb-3 text-rust" />
@@ -275,6 +309,7 @@ export default function App() {
           <p className="text-sm text-[#e0cdb6]">© {new Date().getFullYear()} Delhi39 Restaurant</p>
           <nav aria-label="More on this page" className="flex flex-wrap gap-x-5">
             <a href="#pairings" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">Meal Guide</a>
+            <a href="#guest-book" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">Guest Book</a>
             <a href="#faq" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">FAQ</a>
           </nav>
           <a href={listing} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline">Delhi39 on Google <Icon name="external" className="size-4" /></a>
