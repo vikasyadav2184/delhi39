@@ -15,8 +15,18 @@
   --color-rust: #71521e;
   --color-muted: #47584b;
   --color-on-dark-muted: #d2dfd2;
-  --background-image-hero-shade: linear-gradient(90deg, #0a2018eb, #0a2018c9 72%, #0a2018bf);
-  --background-image-hero-shade-wide: linear-gradient(90deg, #0a2018f2, #0a2018d9 33%, #0a2018bf 50%, #0a20182b 78%, transparent);
+  --animate-intro: intro 700ms cubic-bezier(.22, 1, .36, 1) both;
+  --animate-hero-photo: hero-photo 1100ms cubic-bezier(.22, 1, .36, 1) both;
+
+  @keyframes intro {
+    from { opacity: .65; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hero-photo {
+    from { transform: scale(1.045); }
+    to { transform: scale(1); }
+  }
 }
 
 @layer base {
