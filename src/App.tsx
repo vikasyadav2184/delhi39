@@ -70,19 +70,19 @@ function Ornament({ className = '' }: { className?: string }) {
 function Photo({ file, alt, className = '', eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
   return failed
-    ? <div className={`grid place-items-center bg-[#2b1a12] text-gold ${className}`} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}><Ornament /></div>
+    ? <div className={`grid place-items-center bg-evergreen text-gold ${className}`} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}><Ornament /></div>
     : <img src={`${assets}${file}`} alt={alt} className={className} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} onError={() => setFailed(true)} />
 }
 
 const kicker = 'text-sm font-semibold uppercase tracking-[.23em]'
-const solidButton = 'inline-flex min-h-12 items-center justify-center gap-3 bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-[#efb963]'
+const solidButton = 'inline-flex min-h-12 items-center justify-center gap-3 bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-gold-hover focus-visible:outline-cream'
 const outlineButton = 'inline-flex min-h-12 items-center justify-center gap-2 border border-gold/70 px-5 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-ink'
 const wrapper = 'mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-[4.5rem]'
 const detailLink = 'inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline'
 
 function VisitCard({ id, icon, title, children }: { id?: string; icon: 'pin' | 'clock' | 'phone'; title: string; children: ReactNode }) {
   return (
-    <article id={id} className="border border-[#d9c9b7] bg-[#fcf6ed] p-6">
+    <article id={id} className="border border-line bg-panel p-6">
       <Icon name={icon} className="mb-4 size-6 text-rust" />
       <h3 className="font-display text-3xl leading-tight font-semibold">{title}</h3>
       {children}
@@ -92,7 +92,7 @@ function VisitCard({ id, icon, title, children }: { id?: string; icon: 'pin' | '
 
 function GuestBook() {
   return (
-    <section id="guest-book" aria-labelledby="guest-book-title" className="border-b border-[#d9c9b7] bg-[#fcf6ed] py-16 sm:py-20">
+    <section id="guest-book" aria-labelledby="guest-book-title" className="border-b border-line bg-mist py-16 sm:py-20">
       <div className={wrapper}>
         <div className="mx-auto mb-9 max-w-xl text-center">
           <Ornament className="mx-auto mb-3 text-rust" />
@@ -102,10 +102,10 @@ function GuestBook() {
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {guestReviews.map(({ guest, source, stars, quote }) => (
-            <figure key={guest} className="flex flex-col border border-[#d9c9b7] border-t-2 border-t-rust bg-cream p-6 lg:p-8">
+            <figure key={guest} className="flex flex-col border border-line border-t-2 border-t-rust bg-panel p-6 lg:p-8">
               <span aria-hidden="true" className="mb-4 text-base tracking-widest text-rust">{'★'.repeat(stars)}</span>
               <blockquote className="mb-6 font-display text-2xl leading-snug font-medium">“{quote}”</blockquote>
-              <figcaption className="mt-auto border-t border-[#d9c9b7] pt-4">
+              <figcaption className="mt-auto border-t border-line pt-4">
                 <p className="text-base font-bold">{guest}</p>
                 <p className="mt-1 text-sm text-muted">{source} · {stars} stars</p>
               </figcaption>
@@ -148,9 +148,9 @@ export default function App() {
       </header>
 
       <main id="content">
-        <section aria-labelledby="hero-title" className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-[#1a100a] text-cream lg:min-h-[650px]">
+        <section aria-labelledby="hero-title" className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-ink text-cream lg:min-h-[650px]">
           <Photo file="hero.webp" alt="" eager className="absolute inset-0 -z-20 h-full w-full object-cover object-[66%_center] lg:object-[center_55%]" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#160d08ee_0%,#160d08ab_48%,#160d0833_100%)] lg:bg-[linear-gradient(90deg,#160d08de_0%,#160d08a3_33%,#160d0820_64%,transparent_100%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-shade lg:bg-hero-shade-wide" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/25 sm:inset-5" />
           <div className={`${wrapper} py-24 sm:py-28`}>
             <div className="max-w-[620px]">
@@ -163,7 +163,7 @@ export default function App() {
               </div>
             </div>
           </div>
-          <a href="#food" aria-label="Scroll to our food" className="absolute bottom-5 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full text-gold hover:bg-ink sm:grid"><Icon name="down" /></a>
+          <a href="#food" aria-label="Scroll to our food" className="absolute bottom-5 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full border border-gold/70 bg-ink text-gold hover:bg-evergreen sm:grid"><Icon name="down" /></a>
         </section>
 
         <section id="food" aria-labelledby="food-title" className="bg-cream py-16 sm:py-[4.75rem]">
@@ -176,7 +176,7 @@ export default function App() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {dishes.map((dish) => (
-                <article key={dish.number} className="overflow-hidden border border-[#d9c9b7] bg-[#fcf6ed]">
+                <article key={dish.number} className="overflow-hidden border border-line bg-panel">
                   <Photo file={`${dish.photo}.webp`} alt={`Illustrative photo of ${dish.name.toLowerCase()}`} className="aspect-[1.6] w-full object-cover" />
                   <div className="px-6 pt-5 pb-6">
                     <p className={`${kicker} text-rust`}>{dish.number}</p>
@@ -190,7 +190,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="story" aria-labelledby="story-title" className="bg-[#23160f] text-cream">
+        <section id="story" aria-labelledby="story-title" className="bg-evergreen text-cream">
           <div className={`${wrapper} grid items-stretch gap-0 py-14 md:grid-cols-[1fr_1fr] md:py-20`}>
             <Photo file="spices.webp" alt="Brass spice tray with dried chillies, cardamom and turmeric" className="aspect-[1.4] h-full w-full object-cover md:aspect-auto" />
             <div className="border border-gold/35 px-6 py-9 sm:p-11 lg:p-16">
@@ -211,10 +211,10 @@ export default function App() {
               <h2 id="pairings-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">How to build<br className="hidden lg:block" /> a shared meal</h2>
               <p className="mt-4 max-w-sm text-base leading-relaxed text-muted">Three ideas for putting together a Delhi-style spread, from the first squeeze of lemon to the last piece of naan.</p>
             </div>
-            <ol className="border-y border-[#d9c9b7]">
+            <ol className="border-y border-line">
               {pairings.map((pairing, index) => (
-                <li key={pairing.title} className="flex gap-4 border-b border-[#d9c9b7] py-5 last:border-b-0 sm:gap-6">
-                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-[#d9c9b7] font-display text-2xl font-bold text-rust">0{index + 1}</span>
+                <li key={pairing.title} className="flex gap-4 border-b border-line py-5 last:border-b-0 sm:gap-6">
+                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-mist font-display text-2xl font-bold text-rust">0{index + 1}</span>
                   <div>
                     <h3 className="font-display text-[1.75rem] leading-tight font-semibold">{pairing.title}</h3>
                     <p className="mt-1 text-base leading-relaxed text-muted">{pairing.text}</p>
@@ -225,7 +225,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="gallery" aria-labelledby="gallery-title" className="bg-[#23160f] py-16 text-cream sm:py-20">
+        <section id="gallery" aria-labelledby="gallery-title" className="bg-evergreen py-16 text-cream sm:py-20">
           <div className={wrapper}>
             <div className="mb-8">
               <Ornament className="mb-3 text-gold" />
@@ -240,7 +240,7 @@ export default function App() {
                 </figure>
               ))}
             </div>
-            <p className="mt-4 text-sm text-[#e0cdb6]">Illustrative food photography.</p>
+            <p className="mt-4 text-sm text-on-dark-muted">Illustrative food photography.</p>
           </div>
         </section>
 
@@ -260,7 +260,7 @@ export default function App() {
               <a href={directions} className={`${detailLink} mt-2`}>Get directions <Icon name="arrow" className="size-4" /></a>
             </VisitCard>
             <VisitCard icon="clock" title="Hours">
-              <dl className="mt-2 divide-y divide-[#d9c9b7] text-sm">
+              <dl className="mt-2 divide-y divide-line text-sm">
                 {visitFacts.map(({ label, value }) => (
                   <div key={label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2">
                     <dt className="text-muted">{label}</dt>
@@ -279,14 +279,14 @@ export default function App() {
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="border-t border-[#d9c9b7] bg-[#fcf6ed] py-16 sm:py-20">
+        <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-mist py-16 sm:py-20">
           <div className={`${wrapper} grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16`}>
             <div>
               <Ornament className="mb-3 text-rust" />
               <p className={`${kicker} mb-2 text-rust`}>Good to know</p>
               <h2 id="faq-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">Before you go</h2>
             </div>
-            <div className="divide-y divide-[#d9c9b7] border-y border-[#d9c9b7]">
+            <div className="divide-y divide-line border-y border-line">
               {questions.map((item) => (
                 <details key={item.title} className="group">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-bold marker:content-none [&::-webkit-details-marker]:hidden">
@@ -306,7 +306,7 @@ export default function App() {
       <footer className="border-t border-gold/25 bg-ink text-cream">
         <div className={`${wrapper} flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-6`}>
           <Brand />
-          <p className="text-sm text-[#e0cdb6]">© {new Date().getFullYear()} Delhi39 Restaurant</p>
+          <p className="text-sm text-on-dark-muted">© {new Date().getFullYear()} Delhi39 Restaurant</p>
           <nav aria-label="More on this page" className="flex flex-wrap gap-x-5">
             <a href="#pairings" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">Meal Guide</a>
             <a href="#guest-book" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">Guest Book</a>

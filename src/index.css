@@ -4,11 +4,19 @@
 @theme {
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --color-ink: #1a110d;
-  --color-gold: #e6ae59;
-  --color-cream: #f7efe3;
-  --color-rust: #894321;
-  --color-muted: #604c3e;
+  --color-ink: #10271f;
+  --color-evergreen: #19382b;
+  --color-gold: #efd08a;
+  --color-gold-hover: #f9dfa6;
+  --color-cream: #f7f4ea;
+  --color-panel: #fdfbf4;
+  --color-mist: #e9efe5;
+  --color-line: #c8d2c3;
+  --color-rust: #71521e;
+  --color-muted: #47584b;
+  --color-on-dark-muted: #d2dfd2;
+  --background-image-hero-shade: linear-gradient(90deg, #0a2018eb, #0a2018c9 72%, #0a2018bf);
+  --background-image-hero-shade-wide: linear-gradient(90deg, #0a2018f2, #0a2018d9 33%, #0a2018bf 50%, #0a20182b 78%, transparent);
 }
 
 @layer base {
