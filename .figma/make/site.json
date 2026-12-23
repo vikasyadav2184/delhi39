@@ -1,0 +1,10 @@
+{
+  "description": "Explore Delhi39’s menu, location, contact details, and opening hours to plan a visit to the restaurant.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
