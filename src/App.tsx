@@ -1,0 +1,254 @@
+import { useState } from 'react'
+
+const listing = 'https://share.google/XeydkMaYapelnuBNx'
+const assets = `${import.meta.env.BASE_URL}delhi39/`
+const navigation = [
+  { title: 'Home', href: '#home' },
+  { title: 'Our Food', href: '#food' },
+  { title: 'Our Story', href: '#story' },
+  { title: 'Gallery', href: '#gallery' },
+]
+const dishes = [
+  { number: '01', name: 'Butter Chicken', photo: 'butter-chicken', description: 'Tender chicken in a silky tomato and butter gravy, finished with a swirl of cream.' },
+  { number: '02', name: 'Tandoori Chicken', photo: 'tandoori', description: 'Yogurt-marinated chicken with charred edges, a smoky finish and a squeeze of lemon.' },
+  { number: '03', name: 'Paneer Tikka Masala', photo: 'paneer', description: 'Golden cubes of paneer in a rich masala, best scooped up with warm naan.' },
+]
+const visitDetails = [
+  { icon: 'pin', title: 'Address & directions', description: 'Find Delhi39 on Google and plan your route.', action: 'Get directions' },
+  { icon: 'clock', title: 'Opening hours', description: 'Check the latest hours before heading over.', action: 'Check hours' },
+  { icon: 'phone', title: 'Contact', description: 'Find the restaurant’s phone number on Google.', action: 'Get contact details' },
+] as const
+const pairings = [
+  { title: 'Start with something smoky', text: 'Put tandoori chicken in the middle, with lemon for squeezing over the charred edges.' },
+  { title: 'Pick a curry to pass around', text: 'Go for creamy butter chicken or paneer tikka masala if you prefer a meat-free option.' },
+  { title: 'Finish with bread for the table', text: 'Tear off a piece of warm garlic naan and use it to scoop up the sauce.' },
+]
+const gallery = [
+  { file: 'shared-table.webp', alt: 'Overhead spread of curry, skewers, flatbread and chutney', title: 'A Delhi-style spread' },
+  { file: 'garlic-naan.webp', alt: 'Blistered garlic naan with herbs on a brass plate', title: 'Garlic naan' },
+  { file: 'spices.webp', alt: 'Dried chillies, turmeric and whole spices on a tray', title: 'Whole spices' },
+]
+const questions = [
+  { title: 'Where can I find the current menu?', answer: 'Check the Delhi39 Google listing for menu updates. The dishes pictured here are examples of Delhi-style cooking, not a confirmed menu.', link: 'See Delhi39 on Google' },
+  { title: 'Can I ask about allergens or dietary needs?', answer: 'Contact Delhi39 directly to confirm ingredients and ask about cross-contact before you order.', link: 'Find contact details' },
+  { title: 'How can I ask about a table for a group?', answer: 'Contact the restaurant before visiting to ask about availability and seating for your party.', link: 'Find contact details' },
+]
+
+function Icon({ name, className = '' }: { name: 'pin' | 'clock' | 'phone' | 'arrow' | 'external' | 'down' | 'menu' | 'close'; className?: string }) {
+  const paths = {
+    pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    phone: <path d="m8 3 2 5-2.5 2a15 15 0 0 0 6.5 6.5l2-2.5 5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3h3Z" />,
+    arrow: <path d="M3 12h17m-6-6 6 6-6 6" />,
+    external: <path d="M6 18 18 6M8 6h10v10" />,
+    down: <path d="M12 4v15m-5-5 5 5 5-5" />,
+    menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+    close: <path d="m6 6 12 12M18 6 6 18" />,
+  }
+  return <svg aria-hidden="true" className={`size-5 shrink-0 ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
+}
+
+function Ornament({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" className={className} width="110" height="24" viewBox="0 0 110 24" fill="none" stroke="currentColor">
+      <path d="M0 12h35m40 0h35M55 3l9 9-9 9-9-9zM35 12l5-4 5 4-5 4zm30 0 5-4 5 4-5 4z" />
+      <circle cx="55" cy="12" r="2" fill="currentColor" />
+    </svg>
+  )
+}
+
+function Photo({ file, alt, className = '', eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
+  const [failed, setFailed] = useState(false)
+  return failed
+    ? <div className={`grid place-items-center bg-[#2b1a12] text-gold ${className}`} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}><Ornament /></div>
+    : <img src={`${assets}${file}`} alt={alt} className={className} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} onError={() => setFailed(true)} />
+}
+
+const kicker = 'text-sm font-semibold uppercase tracking-[.23em]'
+const solidButton = 'inline-flex min-h-12 items-center justify-center gap-3 bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-[#efb963]'
+const outlineButton = 'inline-flex min-h-12 items-center justify-center gap-2 border border-gold/70 px-5 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-ink'
+const wrapper = 'mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-[4.5rem]'
+
+function Brand() {
+  return (
+    <a href="#home" className="inline-flex min-h-12 shrink-0 items-center gap-3 text-cream" aria-label="Delhi39 home">
+      <Photo file="logo.jpg" alt="" className="size-12 rounded-full object-cover [&>svg]:w-6 sm:size-14" eager />
+      <span className="font-display text-[1.85rem] leading-none font-semibold tracking-[.015em]">Delhi<span className="text-gold">39</span></span>
+    </a>
+  )
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  return (
+    <div className="min-h-screen bg-cream text-ink">
+      <a href="#content" className="sr-only z-50 bg-cream p-3 focus:not-sr-only focus:absolute focus:top-2 focus:left-2">Skip to content</a>
+      <header id="home" className="relative z-10 border-b border-gold/20 bg-ink text-cream">
+        <div className={`${wrapper} flex min-h-[82px] items-center justify-between gap-4`}>
+          <Brand />
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex lg:gap-10">
+            {navigation.map(({ title, href }, index) => (
+              <a key={href} href={href} className={`relative inline-flex min-h-11 items-center text-sm font-semibold transition-colors hover:text-gold ${index === 0 ? 'text-gold after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-gold' : ''}`}>{title}</a>
+            ))}
+          </nav>
+          <a href="#visit" className={`${outlineButton} hidden md:inline-flex`}><Icon name="pin" className="size-4" /> Visit Us</a>
+          <button type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)} className="grid size-11 place-items-center border border-gold/60 text-gold md:hidden"><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+        </div>
+        <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen} className={`${wrapper} border-t border-gold/20 py-2 md:hidden`} onKeyDown={(event) => { if (event.key === 'Escape') { setMenuOpen(false); document.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus() } }}>
+          {[...navigation, { title: 'Visit Us', href: '#visit' }].map(({ title, href }) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center text-sm font-semibold hover:text-gold">{title}</a>)}
+        </nav>
+      </header>
+
+      <main id="content">
+        <section aria-labelledby="hero-title" className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-[#1a100a] text-cream lg:min-h-[650px]">
+          <Photo file="hero.webp" alt="" eager className="absolute inset-0 -z-20 h-full w-full object-cover object-[66%_center] lg:object-[center_55%]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#160d08ee_0%,#160d08ab_48%,#160d0833_100%)] lg:bg-[linear-gradient(90deg,#160d08de_0%,#160d08a3_33%,#160d0820_64%,transparent_100%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/25 sm:inset-5" />
+          <div className={`${wrapper} py-24 sm:py-28`}>
+            <div className="max-w-[620px]">
+              <p className={`${kicker} mb-5 flex items-center gap-3 text-gold`}><span aria-hidden="true" className="h-px w-7 bg-gold sm:w-10" /> Welcome to Delhi39</p>
+              <h1 id="hero-title" className="font-display text-[clamp(3.65rem,8.6vw,7.25rem)] leading-[.85] font-semibold tracking-[-.032em]">A Taste<br />of <em className="font-medium text-gold">Delhi.</em></h1>
+              <p className="mt-7 max-w-[360px] text-base leading-[1.75] text-cream sm:text-lg">Smoky tandoor, slow-simmered curries and bread made for tearing and sharing.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#food" className={solidButton}>Explore Our Food <Icon name="arrow" className="size-[18px]" /></a>
+                <a href="#visit" className={outlineButton}><Icon name="pin" className="size-[17px]" /> Find Us</a>
+              </div>
+            </div>
+          </div>
+          <a href="#food" aria-label="Scroll to our food" className="absolute bottom-5 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full text-gold hover:bg-ink sm:grid"><Icon name="down" /></a>
+        </section>
+
+        <section id="food" aria-labelledby="food-title" className="bg-cream py-16 sm:py-[4.75rem]">
+          <div className={wrapper}>
+            <div className="mx-auto mb-10 max-w-xl text-center">
+              <Ornament className="mx-auto mb-3 text-rust" />
+              <p className={`${kicker} mb-2 text-rust`}>From the kitchen</p>
+              <h2 id="food-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">Delhi Classics</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted">From the heat of the tandoor to the comfort of a slow-cooked curry, explore the flavors that make Delhi’s table special.</p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {dishes.map((dish) => (
+                <article key={dish.number} className="overflow-hidden border border-[#d9c9b7] bg-[#fcf6ed]">
+                  <Photo file={`${dish.photo}.webp`} alt={`Illustrative photo of ${dish.name.toLowerCase()}`} className="aspect-[1.6] w-full object-cover" />
+                  <div className="px-6 pt-5 pb-6">
+                    <p className={`${kicker} text-rust`}>{dish.number}</p>
+                    <h3 className="mt-1 font-display text-[2rem] leading-tight font-semibold">{dish.name}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{dish.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-center text-sm text-muted">Illustrative dishes and photography. Check the <a className="inline-flex min-h-11 items-center font-semibold text-rust underline underline-offset-4" href={listing}>Google listing</a> for current menu information.</p>
+          </div>
+        </section>
+
+        <section id="story" aria-labelledby="story-title" className="bg-[#23160f] text-cream">
+          <div className={`${wrapper} grid items-stretch gap-0 py-14 md:grid-cols-[1fr_1fr] md:py-20`}>
+            <Photo file="spices.webp" alt="Brass spice tray with dried chillies, cardamom and turmeric" className="aspect-[1.4] h-full w-full object-cover md:aspect-auto" />
+            <div className="border border-gold/35 px-6 py-9 sm:p-11 lg:p-16">
+              <Ornament className="mb-5 text-gold" />
+              <p className={`${kicker} mb-3 text-gold`}>The spirit of Delhi39</p>
+              <h2 id="story-title" className="max-w-md font-display text-5xl leading-[.98] font-semibold tracking-tight lg:text-6xl">Delhi at the table</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed">Delhi’s food is made for sharing: a basket of warm naan in the middle, something smoky from the tandoor and a curry worth going back for. That’s the kind of table we want you to pull up a chair to at Delhi39.</p>
+              <a href="#visit" className={`${outlineButton} mt-6`}>Plan Your Visit <Icon name="arrow" className="size-[18px]" /></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="pairings" aria-labelledby="pairings-title" className={`${wrapper} py-16 sm:py-20`}>
+          <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+            <div>
+              <Ornament className="mb-3 text-rust" />
+              <p className={`${kicker} mb-2 text-rust`}>At the table</p>
+              <h2 id="pairings-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">How to build<br className="hidden lg:block" /> a shared meal</h2>
+              <p className="mt-4 max-w-sm text-base leading-relaxed text-muted">Three ideas for putting together a Delhi-style spread, from the first squeeze of lemon to the last piece of naan.</p>
+            </div>
+            <ol className="border-y border-[#d9c9b7]">
+              {pairings.map((pairing, index) => (
+                <li key={pairing.title} className="flex gap-4 border-b border-[#d9c9b7] py-5 last:border-b-0 sm:gap-6">
+                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-[#d9c9b7] font-display text-2xl font-bold text-rust">0{index + 1}</span>
+                  <div>
+                    <h3 className="font-display text-[1.75rem] leading-tight font-semibold">{pairing.title}</h3>
+                    <p className="mt-1 text-base leading-relaxed text-muted">{pairing.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="gallery" aria-labelledby="gallery-title" className="bg-[#23160f] py-16 text-cream sm:py-20">
+          <div className={wrapper}>
+            <div className="mb-8">
+              <Ornament className="mb-3 text-gold" />
+              <p className={`${kicker} mb-2 text-gold`}>Food gallery</p>
+              <h2 id="gallery-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">A closer look</h2>
+            </div>
+            <div className="grid gap-4 md:auto-rows-fr md:grid-cols-3">
+              {gallery.map(({ file, alt, title }, index) => (
+                <figure key={file} className={`relative isolate flex min-h-48 items-end overflow-hidden border border-gold/35 sm:min-h-56 ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}>
+                  <Photo file={file} alt={alt} className="absolute inset-0 -z-20 size-full object-cover" />
+                  <figcaption className="w-full bg-ink/90 px-5 py-3 font-display text-[1.65rem] leading-tight font-semibold">{title}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-[#e0cdb6]">Illustrative food photography.</p>
+          </div>
+        </section>
+
+        <section id="visit" aria-labelledby="visit-title" className={`${wrapper} py-16 sm:py-20`}>
+          <div className="mx-auto mb-9 max-w-lg text-center">
+            <Ornament className="mx-auto mb-3 text-rust" />
+            <p className={`${kicker} mb-2 text-rust`}>Plan your visit</p>
+            <h2 id="visit-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">Find Delhi39</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {visitDetails.map((item) => (
+              <article key={item.title} className="border border-[#d9c9b7] bg-[#fcf6ed] p-6">
+                <Icon name={item.icon} className="mb-4 size-6 text-rust" />
+                <h3 className="font-display text-3xl leading-tight font-semibold">{item.title}</h3>
+                <p className="mt-2 text-base text-muted">{item.description}</p>
+                <a href={listing} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline">{item.action}<Icon name="external" className="size-4" /></a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" className="border-t border-[#d9c9b7] bg-[#fcf6ed] py-16 sm:py-20">
+          <div className={`${wrapper} grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16`}>
+            <div>
+              <Ornament className="mb-3 text-rust" />
+              <p className={`${kicker} mb-2 text-rust`}>Good to know</p>
+              <h2 id="faq-title" className="font-display text-5xl leading-none font-semibold tracking-tight sm:text-[4.25rem]">Before you go</h2>
+            </div>
+            <div className="divide-y divide-[#d9c9b7] border-y border-[#d9c9b7]">
+              {questions.map((item) => (
+                <details key={item.title} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-bold marker:content-none [&::-webkit-details-marker]:hidden">
+                    {item.title}<Icon name="down" className="text-rust transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="pb-3">
+                    <p className="text-base leading-relaxed text-muted">{item.answer}</p>
+                    <a href={listing} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rust underline-offset-4 hover:underline">{item.link}<Icon name="external" className="size-4" /></a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-gold/25 bg-ink text-cream">
+        <div className={`${wrapper} flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-6`}>
+          <Brand />
+          <p className="text-sm text-[#e0cdb6]">© {new Date().getFullYear()} Delhi39 Restaurant</p>
+          <nav aria-label="More on this page" className="flex flex-wrap gap-x-5">
+            <a href="#pairings" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">Meal Guide</a>
+            <a href="#faq" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold hover:underline">FAQ</a>
+          </nav>
+          <a href={listing} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline">Delhi39 on Google <Icon name="external" className="size-4" /></a>
+        </div>
+      </footer>
+    </div>
+  )
+}
